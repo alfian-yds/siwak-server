@@ -98,12 +98,32 @@ document.querySelectorAll("[data-yt]").forEach(function(v){v.addEventListener("c
 f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.getAttribute("data-yt"))+"?autoplay=1&rel=0";f.title="Video pengenalan SIWAK";
 f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";v.replaceWith(f);});});});})();`;
 
-function layout(title: string, body: string, publicUrl: string): string {
+const DEFAULT_DESCRIPTION = "Jam dan jadwal shalat untuk layar TV masjid, diatur dari HP. Gratis, tanpa iklan, dan open source.";
+
+/**
+ * Meta pratinjau tautan (Open Graph untuk WhatsApp/Facebook/Telegram, Twitter Card untuk X).
+ * Alamat gambar harus absolut agar terbaca oleh pembuat pratinjau.
+ */
+export function shareMeta(title: string, description: string, pageUrl: string, publicUrl: string): string {
+  const image = escapeHtml(new URL("/og-image.png", publicUrl).href);
+  const t = escapeHtml(title);
+  const d = escapeHtml(description);
+  const alt = "SIWAK: tampilan jam dan jadwal shalat di layar TV masjid";
+  return `<meta name="description" content="${d}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SIWAK"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${escapeHtml(pageUrl)}">
+<meta property="og:image" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${d}">
+<meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${alt}">`;
+}
+
+function layout(title: string, body: string, pageUrl: string, publicUrl: string, description = DEFAULT_DESCRIPTION): string {
   return `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title><meta name="theme-color" content="#F7F6F3">
-<meta name="description" content="SIWAK: jam dan jadwal shalat untuk layar TV masjid, diatur dari HP. Gratis dan open source.">
-<link rel="canonical" href="${escapeHtml(publicUrl)}">
+${shareMeta(title, description, pageUrl, publicUrl)}
+<link rel="canonical" href="${escapeHtml(pageUrl)}">
 <link rel="icon" href="/admin/favicon-64.png" type="image/png"><script src="/site-theme.js"></script><style>${css}</style></head>
 <body><header><div class="wrap bar"><a class="brand" href="/"><img src="/admin/logo-mark.png" alt="" width="34" height="34">SIWAK</a>
 <nav><a href="/panduan">Panduan</a><a href="/admin/login">Masuk pengurus</a><button type="button" class="theme-btn" id="theme-btn" aria-label="Ganti mode terang/gelap">☾</button></nav></div></header>
@@ -180,16 +200,21 @@ export async function siteRoutes(app: FastifyInstance, config: Config, dir: stri
       },
     },
   });
-  const page = (file: string, title: string) => {
+  const page = (file: string, title: string, description: string) => {
     const path = join(dir, file);
     if (!existsSync(path)) return null;
     const html = marked.parse(readFileSync(path, "utf8"), { async: false });
-    return layout(title, `<article class="doc">${html}</article>`, new URL(`/${file.replace(".md", "")}`, config.SIWAK_PUBLIC_URL).href);
+    const url = new URL(`/${file.replace(".md", "")}`, config.SIWAK_PUBLIC_URL).href;
+    return layout(title, `<article class="doc">${html}</article>`, url, config.SIWAK_PUBLIC_URL, description);
   };
-  const privasi = page("privasi.md", "Kebijakan Privasi · SIWAK");
-  const syarat = page("syarat.md", "Syarat Penggunaan · SIWAK");
-  const panduan = page("panduan.md", "Panduan Pengurus · SIWAK");
-  const index = layout("SIWAK · Jam & jadwal shalat untuk TV masjid", home(config), config.SIWAK_PUBLIC_URL);
+  const privasi = page("privasi.md", "Kebijakan Privasi · SIWAK", "Data apa saja yang dikumpulkan aplikasi SIWAK dan website siwak.alfianys.id, serta cara kami menjaganya.");
+  const syarat = page("syarat.md", "Syarat Penggunaan · SIWAK", "Syarat penggunaan aplikasi SIWAK dan layanan website pengurus masjid.");
+  const panduan = page(
+    "panduan.md",
+    "Panduan Pengurus · SIWAK",
+    "Panduan lengkap bergambar: memasang SIWAK di TV masjid, menghubungkannya ke HP, dan mengatur jadwal, slide, serta pengumuman.",
+  );
+  const index = layout("SIWAK · Jam & jadwal shalat untuk TV masjid", home(config), config.SIWAK_PUBLIC_URL, config.SIWAK_PUBLIC_URL);
 
   const send = (html: string | null) => async (_req: unknown, reply: import("fastify").FastifyReply) =>
     html
@@ -209,6 +234,12 @@ export async function siteRoutes(app: FastifyInstance, config: Config, dir: stri
     const path = join(dir, "panduan", name);
     if (!/^[a-z0-9-]+\.jpg$/.test(name) || !existsSync(path)) return reply.code(404).type("text/plain; charset=utf-8").send("Tidak ditemukan.");
     return reply.type("image/jpeg").header("Cache-Control", "public, max-age=86400").send(createReadStream(path));
+  });
+  // Gambar pratinjau tautan saat dibagikan (Open Graph / Twitter Card).
+  app.get("/og-image.png", async (_req, reply) => {
+    const path = join(dir, "og-image.png");
+    if (!existsSync(path)) return reply.code(404).type("text/plain; charset=utf-8").send("Tidak ditemukan.");
+    return reply.type("image/png").header("Cache-Control", "public, max-age=86400").send(createReadStream(path));
   });
   app.get("/panduan.pdf", async (_req, reply) => {
     const path = join(dir, "panduan.pdf");

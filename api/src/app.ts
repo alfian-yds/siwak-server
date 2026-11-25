@@ -111,7 +111,7 @@ export async function buildApp({ config, db, identity, adminWebDir, weather }: A
     await adminOverviewRoutes(app, { db });
     await publicDemoRoutes(app, { db });
     await deviceApiRoutes(app, { db, config, weather: weather ?? createWeatherService(db, config.OPENWEATHER_API_KEY, app.log) });
-    await adminWebRoutes(app, adminWebDir);
+    await adminWebRoutes(app, adminWebDir, config.SIWAK_PUBLIC_URL);
   }
 
   return app;

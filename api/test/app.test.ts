@@ -49,6 +49,14 @@ describe("situs publik", () => {
     expect(img.headers["content-type"]).toBe("image/jpeg");
     expect((await app.inject({ method: "GET", url: "/panduan/..%2F..%2F.env" })).statusCode).toBe(404);
     expect((await app.inject({ method: "GET", url: "/panduan/tidak-ada.jpg" })).statusCode).toBe(404);
+    // Pratinjau tautan (Open Graph / Twitter Card) dengan alamat gambar absolut, judul sesuai halaman.
+    expect(home.body).toContain('<meta property="og:image" content="http://localhost:8080/og-image.png">');
+    expect(home.body).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(panduan.body).toContain('<meta property="og:title" content="Panduan Pengurus · SIWAK">');
+    expect(panduan.body).toContain('<meta property="og:url" content="http://localhost:8080/panduan">');
+    const og = await app.inject({ method: "GET", url: "/og-image.png" });
+    expect(og.statusCode).toBe(200);
+    expect(og.headers["content-type"]).toBe("image/png");
     const pdf = await app.inject({ method: "GET", url: "/panduan.pdf" });
     expect(pdf.statusCode).toBe(200);
     expect(pdf.headers["content-type"]).toBe("application/pdf");

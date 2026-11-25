@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import fastifyStatic from "@fastify/static";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { adminHomePage } from "./pages.js";
+import { shareMeta } from "./site.js";
 
 /** Lokasi hasil build admin web (admin-web/dist), sama dari api/src maupun api/dist. */
 export const defaultAdminWebDir = fileURLToPath(new URL("../../admin-web/dist/", import.meta.url));
@@ -14,7 +15,7 @@ export const defaultAdminWebDir = fileURLToPath(new URL("../../admin-web/dist/",
  * - Halaman lain mewajibkan sesi dan mengembalikan index.html agar routing berjalan di browser.
  * - /admin/login tetap halaman server (rute eksak menang atas wildcard).
  */
-export async function adminWebRoutes(app: FastifyInstance, dir: string = defaultAdminWebDir): Promise<void> {
+export async function adminWebRoutes(app: FastifyInstance, dir: string = defaultAdminWebDir, publicUrl?: string): Promise<void> {
   const indexFile = join(dir, "index.html");
 
   if (!existsSync(indexFile)) {
@@ -59,6 +60,20 @@ export async function adminWebRoutes(app: FastifyInstance, dir: string = default
 
   // Demo layar TV publik (tanpa login). Boleh disematkan di halaman depan situs ini sendiri.
   const demoFile = join(dir, "demo.html");
+  // Meta pratinjau tautan disisipkan di sini (alamat absolut mengikuti SIWAK_PUBLIC_URL), bukan ditulis di demo.html.
+  const withShareMeta = (html: string) =>
+    publicUrl
+      ? html.replace(
+          "</title>",
+          `</title>
+${shareMeta(
+            "Coba demo layar TV · SIWAK",
+            "Lihat langsung tampilan SIWAK di TV masjid: jam, jadwal shalat, hitung mundur adzan dan iqamah, slide info masjid, dan hadits.",
+            new URL("/demo", publicUrl).href,
+            publicUrl,
+          )}`,
+        )
+      : html;
   app.get("/demo", async (_req, reply) => {
     if (!existsSync(demoFile)) return reply.code(404).type("text/plain; charset=utf-8").send("Demo belum tersedia.");
     const csp = String(reply.getHeader("content-security-policy") ?? "").replace("frame-ancestors 'none'", "frame-ancestors 'self'");
@@ -67,7 +82,7 @@ export async function adminWebRoutes(app: FastifyInstance, dir: string = default
       .header("Content-Security-Policy", csp)
       .header("X-Frame-Options", "SAMEORIGIN")
       .header("Cache-Control", "no-cache")
-      .send(readFileSync(demoFile, "utf8"));
+      .send(withShareMeta(readFileSync(demoFile, "utf8")));
   });
 
   const spa = async (_req: FastifyRequest, reply: FastifyReply) =>

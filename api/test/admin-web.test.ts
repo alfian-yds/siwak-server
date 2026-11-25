@@ -84,6 +84,10 @@ describe.skipIf(!hasDb)("penyajian admin web (SPA)", () => {
     expect(res.body).toContain("Demo layar TV");
     expect(res.headers["content-security-policy"]).toContain("frame-ancestors 'self'");
     expect(res.headers["x-frame-options"]).toBe("SAMEORIGIN");
+    // Pratinjau tautan saat dibagikan.
+    expect(res.body).toContain('<meta property="og:url" content="http://localhost:8080/demo">');
+    expect(res.body).toContain('<meta property="og:image" content="http://localhost:8080/og-image.png">');
+    expect(res.body).toContain('<meta name="twitter:card" content="summary_large_image">');
     // Halaman admin tetap tidak boleh disematkan.
     const admin = await app.inject({ method: "GET", url: "/admin", cookies: { siwak_sid: sid } });
     expect(admin.headers["content-security-policy"]).toContain("frame-ancestors 'none'");
