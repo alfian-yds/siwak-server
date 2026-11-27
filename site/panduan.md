@@ -40,20 +40,61 @@ SIWAK bisa dipakai dengan dua cara:
 
 | Cara | Cocok untuk | Diatur lewat |
 |---|---|---|
-| **Mode mandiri** | Masjid yang ingin sederhana, tanpa akun dan tanpa internet | Remote TV |
+| **Mode mandiri** | Masjid yang ingin sederhana, tanpa akun; internet cukup sesekali | Remote TV |
 | **Terhubung ke website** | Masjid yang ingin mengatur dari HP, memakai pengumuman, slide, dan hadits | HP atau komputer di siwak.alfianys.id |
 
-Jadwal shalat selalu dihitung di TV dan disimpan untuk 7 hari ke depan, sehingga layar tetap berjalan
-walaupun internet putus.
+Jadwal shalat disimpan di TV untuk 7 hari ke depan, sehingga layar tetap berjalan walaupun internet
+putus.
 
 Ingin melihat tampilannya sebelum memasang? Buka **siwak.alfianys.id/demo** di HP atau komputer untuk
 mencoba layar TV SIWAK dengan contoh isi, termasuk layar adzan, iqamah, dan pengumuman.
 
+### Arti setiap layar di TV
+
+Sepanjang hari TV berganti layar sendiri mengikuti jadwal shalat. Pengurus tidak perlu menekan apa pun.
+
+| Layar | Kapan tampil | Isinya |
+|---|---|---|
+| **Layar utama** | Sepanjang hari di luar waktu shalat | Jam besar, tanggal Masehi dan Hijriah, kotak **Berikutnya**, jadwal lima waktu, cuaca, teks berjalan, serta slide dan hadits bila dinyalakan |
+| **Menuju adzan** | Beberapa menit sebelum adzan (diatur di **Mulai sebelum adzan**) | Nama waktu, jam adzan, dan hitung mundur besar |
+| **Menuju iqamah** | Dari adzan sampai iqamah (selama jeda iqamah) | "Iqamah …", hitung mundur besar, dan tulisan "Waktu terbaik untuk berdoa" |
+| **Waktu shalat** | Setelah iqamah, selama **Lama layar waktu shalat** | "Telah Masuk Waktu Shalat", jam, dan ajakan menyenyapkan HP |
+| **Jumat** | Hari Jumat sejak adzan Dzuhur, selama **Lama layar Jumat** (bila **Layar khusus Jumat** menyala) | "Khutbah Berlangsung" dan ajakan menyenyapkan ponsel |
+
+![Layar Menuju adzan: hitung mundur menuju adzan Ashar pukul 14.55](/panduan/tv-menuju-adzan.jpg)
+
+![Layar Menuju iqamah: hitung mundur menuju iqamah Ashar](/panduan/tv-menuju-iqamah.jpg)
+
+Layar **Menuju adzan** dan **Menuju iqamah** hanya tampil memenuhi layar bila **Hitung mundur layar
+penuh** menyala. Bila dimatikan, hitung mundur tetap tampil di layar utama.
+
+**Kotak "Berikutnya"** di layar utama selalu menunjukkan waktu shalat yang sedang ditunggu:
+
+- Sebelum adzan: **Adzan Ashar**, jam adzan, dan sisa waktunya, misalnya "25 menit lagi".
+- Setelah adzan sampai iqamah: **Iqamah Ashar**, jam iqamah, dan sisa waktu menuju iqamah.
+- Saat shalat: nama waktunya dengan keterangan "Sedang berlangsung".
+- Setelah layar waktu shalat selesai, kotak langsung berpindah ke waktu shalat berikutnya. Setelah Isya,
+  kotak menunjuk Subuh esok hari.
+
+**Contoh satu putaran waktu shalat.** Misalnya Ashar pukul 14.55, hitung mundur dimulai 5 menit sebelum
+adzan, jeda iqamah Ashar 10 menit, dan lama layar waktu shalat 5 menit:
+
+| Pukul | Yang tampil di TV |
+|---|---|
+| 14.50 – 14.55 | Menuju adzan: "Adzan Ashar 14:55" dengan hitung mundur 5 menit |
+| 14.55 – 15.05 | Menuju iqamah: "Iqamah Ashar" dengan hitung mundur 10 menit |
+| 15.05 – 15.10 | Waktu shalat: "Telah Masuk Waktu Shalat" |
+| 15.10 | Kembali ke layar utama; **Berikutnya** menunjuk Adzan Maghrib |
+
+Pengumuman, slide layar penuh, dan Mutiara Hadits tidak mengganggu urutan ini: layar adzan, iqamah,
+waktu shalat, dan Jumat selalu didahulukan.
+
 ## 2. Yang dibutuhkan
 
 - TV Android atau TV box Android (Android 5.0 ke atas) beserta remote.
-- Internet di masjid (Wi-Fi atau kabel) bila ingin terhubung ke website. Mode mandiri tidak membutuhkan
-  internet setelah jadwal tersimpan.
+- Internet di masjid (Wi-Fi atau kabel) bila ingin terhubung ke website. Pada mode mandiri dengan jadwal
+  otomatis, TV cukup tersambung internet sesekali karena jadwal disimpan untuk 7 hari ke depan; dengan
+  jadwal manual, internet tidak diperlukan.
 - Untuk mengatur dari HP: akun Google pengurus yang **sudah didaftarkan** oleh super admin SIWAK.
   Kirimkan alamat email Google dan nama masjid Anda kepada super admin agar didaftarkan.
 
@@ -106,6 +147,19 @@ nanti TV dihubungkan:
 
 > **Penting:** cocokkan jadwal dengan jadwal resmi Kementerian Agama setempat. Bila ada selisih, atur
 > **Koreksi menit** untuk waktu yang berbeda.
+
+**Langkah awal di TV mandiri** (sekali saja setelah memasang):
+
+1. **Jadwal → Nama masjid**: ketik nama masjid.
+2. **Jadwal → lokasi**: pilih kota/kabupaten atau isi koordinat masjid agar jadwal tepat.
+3. Bandingkan jadwal di layar dengan jadwal resmi, lalu atur **Koreksi menit** bila perlu.
+4. **Jadwal → Iqamah**: atur jeda iqamah tiap waktu.
+5. **Suara**: pilih bunyi adzan dan iqamah, lalu tekan **Tes suara** sambil mengatur volume TV.
+6. **Tampilan**: pilih tema warna, lalu atur mode malam atau redup pada hari tertentu bila perlu.
+7. **Sistem → Izin aplikasi**: berikan izin yang wajib.
+
+Setelah itu TV berjalan sendiri setiap hari. Jadwal otomatis tersimpan untuk 7 hari ke depan; sambungkan
+TV ke internet sesekali agar jadwal terus diperbarui.
 
 **Izin aplikasi.** Di bagian **Sistem → Izin aplikasi**, pastikan izin wajib sudah diberikan. Arahkan
 ke baris yang belum diizinkan lalu tekan OK. Izin **Tampil di atas aplikasi lain** membuat SIWAK bisa
@@ -290,6 +344,22 @@ lokasi atau diatur manual), **Waktu yang ditampilkan**, **Koreksi menit**, **Tan
 
 ![Halaman Jadwal](/panduan/web-jadwal.jpg)
 
+**Penjelasan tiap bagian**
+
+| Bagian | Fungsi | Saran |
+|---|---|---|
+| **Nama & lokasi masjid** | Nama yang tampil di TV, wilayah, koordinat, dan zona waktu. Jadwal otomatis dihitung dari koordinat ini | Isi koordinat saat berada di masjid dengan **Pakai lokasi saya sekarang**, lalu tekan **Simpan lokasi** |
+| **Sumber jadwal** | **Otomatis (Kemenag RI)** dihitung dari lokasi; **Diatur manual** memakai jam yang Anda ketik setiap hari | Pakai otomatis, lalu sesuaikan dengan koreksi menit |
+| **Waktu yang ditampilkan** | Menampilkan atau menyembunyikan Imsak dan Terbit | Imsak biasanya hanya dinyalakan saat Ramadhan |
+| **Koreksi menit** | Menggeser tiap waktu beberapa menit (−15 sampai +15) | Cocokkan dengan jadwal resmi Kemenag atau jadwal masjid setempat |
+| **Tanggal Hijriah** | Tanggal Hijriah dihitung otomatis, bisa digeser ±2 hari atau diatur manual | Geser bila berbeda dengan penetapan pemerintah, misalnya awal Ramadhan |
+| **Iqamah** | Jeda dari adzan ke iqamah untuk tiap waktu (0–60 menit). **Jam adzan & iqamah bergantian** membuat kotak jadwal bergantian menampilkan jam adzan dan jam iqamah | Misalnya Subuh 15–20 menit, waktu lain 10 menit |
+| **Hitung mundur layar penuh** | Angka besar memenuhi layar menjelang adzan dan selama jeda iqamah. **Mulai sebelum adzan**: 1–30 menit | 5–10 menit |
+| **Layar waktu shalat & Jumat** | **Lama layar waktu shalat** setelah iqamah (1–15 menit), **Layar khusus Jumat**, dan **Lama layar Jumat** (30–120 menit sejak adzan Jumat) | Layar Jumat bisa dimatikan untuk musholla yang tidak mengadakan Jumat |
+| **Bayan malam Jumat** | Iqamah Isya pada Kamis malam diundur selama bayan | Nyalakan bila ada bayan rutin |
+
+Contoh pengaruh pengaturan ini pada layar TV ada di bagian 1, **Arti setiap layar di TV**.
+
 ### 9.2 Suara
 
 Pilih bunyi untuk **Suara adzan** dan **Suara iqamah**: tik-tik (hitung mundur 5 detik), bip, atau
@@ -318,9 +388,33 @@ Layar diredupkan agar tidak silau, hemat listrik, dan layar lebih awet. Ada dua 
 
 **Tetap terang saat waktu shalat** (bawaan menyala): pada hari redup, layar tetap terang saat hitung mundur
 adzan, iqamah, dan layar shalat, lalu redup lagi. Matikan bila tempat ibadah benar-benar kosong pada hari
-itu. Mode malam selalu terang saat waktu shalat. **Tingkat redup** berlaku untuk keduanya.
+itu. Mode malam selalu terang saat waktu shalat. **Tingkat redup** berlaku untuk keduanya: makin besar
+angkanya, makin gelap layarnya (85% berarti tampilan tinggal sekitar 15% dari terang biasanya).
 
-TV mandiri juga punya pilihan yang sama di **Pengaturan → Tampilan**, kecuali tanggal tambahan.
+**Langkah mengatur redup akhir pekan dan tanggal merah**
+
+1. Buka **Pengaturan → Tampilan**, lalu cari bagian **Mode redup**.
+2. Nyalakan **Redupkan sepanjang hari pada hari tertentu**.
+3. Di **Setiap pekan**, centang **Sabtu** dan **Ahad**.
+4. Biarkan **Hari libur nasional (tanggal merah)** menyala. Nyalakan **Cuti bersama** bila musholla juga
+   sepi pada hari cuti bersama. Di bawahnya tampil daftar tanggal merah berikutnya untuk dicek.
+5. Bila perlu, tambahkan tanggal lain di **Tanggal tambahan**: pilih tanggal lalu tekan **Tambah tanggal**.
+   Tekan **Hapus** di samping tanggal untuk membatalkannya.
+6. Tentukan **Tetap terang saat waktu shalat** dan **Tingkat redup**, lalu tekan **Simpan** di bagian bawah.
+
+Perubahan sampai ke TV paling lama 1 menit. Pada hari yang dipilih, layar redup sejak tengah malam sampai
+tengah malam berikutnya.
+
+**Contoh pemakaian**
+
+| Tempat | Pengaturan yang cocok |
+|---|---|
+| Masjid perumahan, ramai setiap hari | Redup malam saja, misalnya 22.00 – 04.00 |
+| Musholla kantor atau kampus | Redup malam, ditambah Sabtu, Ahad, tanggal merah, cuti bersama, dan libur semester di tanggal tambahan |
+| Musholla yang benar-benar tutup saat libur | Seperti di atas, dengan **Tetap terang saat waktu shalat** dimatikan |
+
+TV mandiri juga punya pilihan yang sama di **Pengaturan → Tampilan → Redup pada hari tertentu**, kecuali
+tanggal tambahan. Pilih hari dengan tombol Sen sampai Ahad (tombol yang dipilih berwarna terang).
 
 ### 9.4 Riwayat perubahan
 
@@ -361,6 +455,47 @@ samping.
 
 ![Pengumuman di HP](/panduan/web-hp-pengumuman.jpg)
 
+### Tugas sehari-hari langkah demi langkah
+
+**Mengumumkan kendaraan yang menghalangi**
+
+1. Buka **Beranda → Kirim pengumuman** (atau **Konten → Pengumuman**).
+2. Tulis singkat, misalnya "Mobil B 1234 CD mohon dipindahkan, menghalangi pintu keluar".
+3. Pilih masa tayang **30 menit**, lalu tekan **Kirim pengumuman**.
+4. Bila masalah sudah beres sebelum waktunya, tekan **Cabut**.
+
+**Mengganti petugas Jumat setiap pekan**
+
+1. Buka **Konten → Slide**, cari **Petugas Jumat** di daftar info masjid, lalu tekan **Ubah**.
+2. Ganti tanggal, khatib, imam, muadzin, dan tema, lalu tekan **Simpan**.
+3. Slide ini didahulukan otomatis dari Kamis sore sampai Jumat siang.
+
+**Memperbarui laporan kas**
+
+1. Buka **Konten → Slide**, cari **Laporan kas** di daftar info masjid, lalu tekan **Ubah**.
+2. Isi tanggal laporan, saldo awal, pemasukan, dan pengeluaran. Saldo akhir dihitung sendiri.
+3. Tekan **Simpan**. TV memakai angka baru paling lama 1 menit kemudian.
+
+**Mencocokkan jadwal dengan jadwal resmi**
+
+1. Siapkan jadwal resmi Kemenag atau jadwal masjid setempat untuk hari ini.
+2. Bandingkan dengan **Beranda** (jadwal hari ini) atau **Pratinjau**.
+3. Bila ada selisih, buka **Pengaturan → Jadwal → Koreksi menit**, nyalakan **Pakai koreksi menit**, lalu
+   isi selisihnya per waktu. Contoh: jadwal resmi Ashar 14.55 dan TV menunjukkan 14.51, isi Ashar +4.
+4. Tekan **Simpan**, lalu cek lagi di Beranda.
+
+**Mengubah jeda iqamah**
+
+1. Buka **Pengaturan → Jadwal → Iqamah**.
+2. Atur **Jeda iqamah** untuk tiap waktu dengan tombol − dan +.
+3. Tekan **Simpan**. Hitung mundur iqamah di TV mengikuti jeda baru mulai waktu shalat berikutnya.
+
+**Memeriksa bahwa TV berjalan normal**
+
+1. Buka **Beranda**. Status TV harus **ONLINE** (hijau).
+2. Di bagian atas, setelah menyimpan perubahan, tunggu tulisan "Perubahan sudah berjalan di TV".
+3. Untuk melihat tampilan tanpa pergi ke masjid, buka **Pratinjau**.
+
 ## 13. Khusus super admin
 
 Super admin melihat menu tambahan di samping kiri:
@@ -389,9 +524,19 @@ Super admin melihat menu tambahan di samping kiri:
 TV kembali ke mode mandiri dengan pengaturan terakhir dan bisa dihubungkan lagi kapan saja dengan kode
 baru.
 
-**Memperbarui aplikasi.** Saat dibuka, SIWAK memeriksa versi baru dan menawarkan pemasangannya. Anda
-juga bisa menekan **Cek Pembaruan** di **Pengaturan → Sistem → Tentang & pembaruan**. Pengaturan dan
-sambungan ke website tidak hilang saat aplikasi diperbarui.
+**Memperbarui aplikasi.** Saat dibuka, SIWAK memeriksa versi baru dan menawarkan pemasangannya. Pengaturan
+dan sambungan ke website tidak hilang saat aplikasi diperbarui. Langkahnya:
+
+1. Bila muncul **Pembaruan tersedia**, pilih **Unduh & pasang**. Bila tidak muncul, buka **Pengaturan →
+   Sistem → Tentang & pembaruan** lalu tekan **Cek Pembaruan**.
+2. Bila muncul **Butuh izin**, pilih **Beri izin**, nyalakan izin pemasangan untuk SIWAK, lalu tekan
+   tombol **Kembali** di remote.
+3. Tunggu unduhan selesai, lalu tekan **Instal** pada jendela pemasangan Android.
+4. Buka lagi **SIWAK**. Versi yang terpasang terlihat di **Tentang & pembaruan**, dan pada TV terhubung
+   juga di website (**Semua TV** atau kartu TV di Beranda).
+
+Cara lain: unduh APK terbaru dari **siwak.alfianys.id** (tombol **Unduh aplikasi TV**) lalu pasang di
+atas versi lama seperti bagian 3. Pengaturan tetap tersimpan.
 
 **Bila ada masalah**
 
@@ -404,6 +549,12 @@ sambungan ke website tidak hilang saat aplikasi diperbarui.
 | Jam TV salah | Di setelan Android TV, aktifkan tanggal dan waktu otomatis |
 | Suara tidak terdengar | Periksa volume TV, lalu coba **Tes suara** di Pengaturan TV |
 | Slide tidak tampil | Di **Konten → Slide**, pastikan **Tampilkan slide & hadits** menyala dan minimal satu cara tampil dipilih |
+| Kotak **Berikutnya** tertahan di waktu yang salah, atau hitung mundur iqamah tidak muncul | Perbarui SIWAK di TV ke versi 2.1.0 atau lebih baru |
+| Layar redup di siang hari | Periksa **Pengaturan → Tampilan → Mode redup**: mungkin hari ini termasuk hari redup (hari dalam pekan, tanggal merah, atau tanggal tambahan) |
+| Layar tidak redup pada tanggal merah | Pastikan **Redupkan sepanjang hari pada hari tertentu** dan **Hari libur nasional** menyala, lalu tekan **Simpan** |
+| Layar terlalu gelap atau terlalu terang saat redup | Ubah **Tingkat redup**: angka lebih kecil berarti lebih terang |
+| Hitung mundur adzan tidak memenuhi layar | Nyalakan **Hitung mundur layar penuh** di **Pengaturan → Jadwal** |
+| Tawaran pembaruan tidak muncul | Buka **Pengaturan → Sistem → Tentang & pembaruan → Cek Pembaruan**; pastikan TV tersambung internet |
 
 Pertanyaan, saran, dan laporan masalah: [GitHub Issues](https://github.com/alfian-yds/siwak/issues).
 

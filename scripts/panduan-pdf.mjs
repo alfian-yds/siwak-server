@@ -97,7 +97,7 @@ p{margin:0 0 7pt;orphans:3;widows:3}
 ul,ol{margin:0 0 8pt;padding-left:18pt}li{margin:2pt 0}
 a{color:#0C5138;text-decoration:none}
 code{font-family:Consolas,monospace;background:#F1EEE6;border-radius:3px;padding:0 3px}
-table{border-collapse:collapse;width:100%;margin:6pt 0 10pt;font-size:9.5pt;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:6pt 0 10pt;font-size:9.5pt}tr{break-inside:avoid}thead{display:table-header-group}
 th{background:#0C5138;color:#fff;text-align:left;font-weight:600}
 th,td{padding:5pt 7pt;border:1px solid #DDD8CC;vertical-align:top}
 tr:nth-child(even) td{background:#FAF8F3}
