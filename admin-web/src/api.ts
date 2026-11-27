@@ -123,6 +123,15 @@ export interface Settings {
     language: "id" | "en";
     clock: { type: "DIGITAL" | "ANALOG"; showSeconds: boolean; use24h: boolean; sizePercent: 100 | 115 | 130 };
     nightMode: { enabled: boolean; startHour: number; endHour: number; dimPercent: number };
+    dimDays: {
+      enabled: boolean;
+      /** 1 = Senin … 7 = Ahad */
+      weekdays: number[];
+      nationalHolidays: boolean;
+      cutiBersama: boolean;
+      extraDates: string[];
+      brightenForPrayer: boolean;
+    };
     media: { logoId: string | null; backgroundMainId: string | null; backgroundPrayerId: string | null; backgroundIqamahId: string | null };
     showWeather: boolean;
     illustration: { silhouette: "KUBAH" | "TUMPANG" | "MUSHOLLA"; useMosquePhoto: boolean };

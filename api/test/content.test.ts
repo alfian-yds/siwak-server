@@ -219,6 +219,19 @@ describe.skipIf(!hasDb)("Tahap 2: hadits, pustaka pusat, panel informasi, slide,
     // Kategori bawaan masjid memuat "jumat", jadi hadits terverifikasi ikut di kumpulan Mutiara Hadits.
     expect(bundle.content.map((c: { id: string }) => c.id).sort()).toEqual([g.id, kas.id].sort());
 
+    // Redup pada hari libur (2.1): pengaturan bawaan dan daftar tanggal merah dari hari ini ke depan.
+    expect(bundle.settings.display.dimDays).toEqual({
+      enabled: false,
+      weekdays: [],
+      nationalHolidays: true,
+      cutiBersama: false,
+      extraDates: [],
+      brightenForPrayer: true,
+    });
+    const todayWib = new Intl.DateTimeFormat("en-CA", { timeZone: mosque.timezone ?? "Asia/Jakarta" }).format(new Date());
+    expect(bundle.holidays.length).toBeGreaterThan(0);
+    expect(bundle.holidays.every((h: { date: string; kind: string }) => h.date >= todayWib && (h.kind === "LIBUR" || h.kind === "CUTI"))).toBe(true);
+
     // Hadits yang ditarik kembali menjadi draf hilang dari bundle beserta slidenya.
     await sa.call("POST", `/api/admin/library/${g.id}/review`, { decision: "unverify" });
     const after = (await app.inject({ method: "GET", url: "/api/v1/device/bundle", headers: { authorization: `Device ${token}` } })).json();
@@ -241,6 +254,15 @@ describe.skipIf(!hasDb)("Tahap 2: hadits, pustaka pusat, panel informasi, slide,
     expect(m).toMatchObject({ kind: "image", mime: "image/webp", width: 1920, height: 960 });
 
     // Pengaturan merujuk logo → masuk daftar media bundle.
+    // Hari redup: hari dalam pekan 1..7, tanggal YYYY-MM-DD tanpa ganda.
+    const d0 = (await adm.call("GET", `${base}/settings`)).json().settings;
+    d0.display.dimDays = { ...d0.display.dimDays, enabled: true, weekdays: [6, 8], extraDates: ["2027-13-01"] };
+    const bad = (await adm.call("PUT", `${base}/settings`, { settings: d0 })).json().error.fields;
+    expect(Object.keys(bad)).toEqual(expect.arrayContaining(["display.dimDays.weekdays.1", "display.dimDays.extraDates.0"]));
+    d0.display.dimDays = { ...d0.display.dimDays, weekdays: [6, 7], extraDates: ["2027-07-01"] };
+    expect((await adm.call("PUT", `${base}/settings`, { settings: d0 })).statusCode).toBe(200);
+    expect((await adm.call("GET", `${base}/settings`)).json().settings.display.dimDays.weekdays).toEqual([6, 7]);
+
     const s = (await adm.call("GET", `${base}/settings`)).json().settings;
     s.display.media.logoId = m.id;
     expect((await adm.call("PUT", `${base}/settings`, { settings: s })).statusCode).toBe(200);

@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { type IqamahKey, type Mosque, type PrayerKey, type Settings, type SoundType, api } from "../api";
 import { Section, Segmented, SaveBar, Stepper, Toggle } from "../components/controls";
@@ -572,38 +572,48 @@ export function DisplayPage() {
             <Toggle label="Format 24 jam" checked={s.display.clock.use24h} onChange={(v) => update((d) => void (d.display.clock.use24h = v))} />
           </Section>
 
-          <Section title="Mode malam" description="Layar diredupkan pada jam malam agar tidak silau dan hemat listrik.">
+          <Section
+            title="Mode redup"
+            description="Layar diredupkan agar tidak silau, hemat listrik, dan memperpanjang umur layar. Bisa pada jam malam, dan bisa sepanjang hari pada hari tertentu, misalnya musholla yang sepi saat akhir pekan atau tanggal merah."
+          >
             <Toggle
               label="Redupkan layar di malam hari"
               checked={s.display.nightMode.enabled}
               onChange={(v) => update((d) => void (d.display.nightMode.enabled = v))}
             />
             {s.display.nightMode.enabled && (
-              <>
-                <div className="grid-2">
-                  {(["startHour", "endHour"] as const).map((k) => (
-                    <label key={k} className="field">
-                      <span className="label">{k === "startHour" ? "Jam mulai" : "Jam selesai"}</span>
-                      <select value={s.display.nightMode[k]} onChange={(e) => update((d) => void (d.display.nightMode[k] = Number(e.target.value)))}>
-                        {hours.map((h) => (
-                          <option key={h} value={h}>
-                            {String(h).padStart(2, "0")}.00
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                </div>
-                <Stepper
-                  label="Tingkat redup"
-                  unit="%"
-                  value={s.display.nightMode.dimPercent}
-                  min={0}
-                  max={100}
-                  step={5}
-                  onChange={(v) => update((d) => void (d.display.nightMode.dimPercent = v))}
-                />
-              </>
+              <div className="grid-2">
+                {(["startHour", "endHour"] as const).map((k) => (
+                  <label key={k} className="field">
+                    <span className="label">{k === "startHour" ? "Jam mulai" : "Jam selesai"}</span>
+                    <select value={s.display.nightMode[k]} onChange={(e) => update((d) => void (d.display.nightMode[k] = Number(e.target.value)))}>
+                      {hours.map((h) => (
+                        <option key={h} value={h}>
+                          {String(h).padStart(2, "0")}.00
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+            )}
+            <Toggle
+              label="Redupkan sepanjang hari pada hari tertentu"
+              hint="Misalnya Sabtu dan Ahad, tanggal merah, atau libur semester."
+              checked={s.display.dimDays.enabled}
+              onChange={(v) => update((d) => void (d.display.dimDays.enabled = v))}
+            />
+            {s.display.dimDays.enabled && <DimDaysFields s={s} update={update} />}
+            {(s.display.nightMode.enabled || s.display.dimDays.enabled) && (
+              <Stepper
+                label="Tingkat redup"
+                unit="%"
+                value={s.display.nightMode.dimPercent}
+                min={0}
+                max={100}
+                step={5}
+                onChange={(v) => update((d) => void (d.display.nightMode.dimPercent = v))}
+              />
             )}
           </Section>
 
@@ -837,5 +847,144 @@ export function HadithDisplaySettings() {
         </>
       )}
     </InlineSettings>
+  );
+}
+
+const WEEKDAYS = [
+  { id: 1, label: "Senin" },
+  { id: 2, label: "Selasa" },
+  { id: 3, label: "Rabu" },
+  { id: 4, label: "Kamis" },
+  { id: 5, label: "Jumat" },
+  { id: 6, label: "Sabtu" },
+  { id: 7, label: "Ahad" },
+];
+
+interface Holiday {
+  date: string;
+  kind: "LIBUR" | "CUTI";
+  name: string;
+}
+
+const tanggal = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+/** Hari redup sepanjang hari: hari dalam pekan, tanggal merah (SKB 3 Menteri), dan tanggal tambahan. */
+function DimDaysFields({ s, update }: { s: Settings; update: (fn: (s: Settings) => void) => void }) {
+  const dd = s.display.dimDays;
+  const [newDate, setNewDate] = useState("");
+  const holidays = useQuery({
+    queryKey: ["public-holidays"],
+    queryFn: async (): Promise<Holiday[]> => {
+      const r = await fetch("/api/public/holidays");
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    },
+    staleTime: 3_600_000,
+  });
+  const today = new Date().toLocaleDateString("en-CA");
+  const upcoming = (holidays.data ?? [])
+    .filter((h) => h.date >= today && ((h.kind === "LIBUR" && dd.nationalHolidays) || (h.kind === "CUTI" && dd.cutiBersama)))
+    .slice(0, 6);
+  const lastDate = holidays.data?.at(-1)?.date;
+
+  return (
+    <>
+      <fieldset className="segmented-field">
+        <legend>Setiap pekan</legend>
+        <div className="checks checks-row">
+          {WEEKDAYS.map((w) => (
+            <label key={w.id} className="check">
+              <input
+                type="checkbox"
+                checked={dd.weekdays.includes(w.id)}
+                onChange={(e) =>
+                  update((d) => {
+                    const set = new Set(d.display.dimDays.weekdays);
+                    if (e.target.checked) set.add(w.id);
+                    else set.delete(w.id);
+                    d.display.dimDays.weekdays = WEEKDAYS.map((x) => x.id).filter((id) => set.has(id));
+                  })
+                }
+              />
+              <span>{w.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Toggle
+        label="Hari libur nasional (tanggal merah)"
+        hint="Sesuai SKB 3 Menteri. Daftarnya diperbarui SIWAK setiap tahun."
+        checked={dd.nationalHolidays}
+        onChange={(v) => update((d) => void (d.display.dimDays.nationalHolidays = v))}
+      />
+      <Toggle label="Cuti bersama" checked={dd.cutiBersama} onChange={(v) => update((d) => void (d.display.dimDays.cutiBersama = v))} />
+      {(dd.nationalHolidays || dd.cutiBersama) && (
+        <div className="small muted">
+          {holidays.isError && <p>Daftar tanggal merah belum bisa dimuat.</p>}
+          {upcoming.length > 0 && (
+            <>
+              <p style={{ margin: "0 0 4px" }}>Tanggal merah berikutnya:</p>
+              <ul style={{ margin: 0, paddingLeft: 18 }}>
+                {upcoming.map((h) => (
+                  <li key={h.date}>
+                    {tanggal(h.date)}: {h.name}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {lastDate && <p style={{ margin: "4px 0 0" }}>Daftar tersedia sampai {tanggal(lastDate)}.</p>}
+        </div>
+      )}
+      <fieldset className="segmented-field">
+        <legend>Tanggal tambahan</legend>
+        <p className="small muted" style={{ margin: "0 0 8px" }}>
+          Misalnya libur semester untuk musholla sekolah atau kampus.
+        </p>
+        <div className="grid-2">
+          <label className="field">
+            <span className="label">Tanggal</span>
+            <input type="date" value={newDate} min={today} onChange={(e) => setNewDate(e.target.value)} />
+          </label>
+          <div className="field" style={{ alignSelf: "end" }}>
+            <button
+              type="button"
+              className="btn"
+              disabled={!newDate || dd.extraDates.includes(newDate)}
+              onClick={() => {
+                update((d) => void (d.display.dimDays.extraDates = [...d.display.dimDays.extraDates, newDate].sort()));
+                setNewDate("");
+              }}
+            >
+              Tambah tanggal
+            </button>
+          </div>
+        </div>
+        {dd.extraDates.length > 0 && (
+          <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+            {dd.extraDates.map((date) => (
+              <li key={date}>
+                {tanggal(date)}{" "}
+                <button
+                  type="button"
+                  className="btn btn-small"
+                  aria-label={`Hapus ${tanggal(date)}`}
+                  onClick={() => update((d) => void (d.display.dimDays.extraDates = d.display.dimDays.extraDates.filter((x) => x !== date)))}
+                >
+                  Hapus
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </fieldset>
+      <Toggle
+        label="Tetap terang saat waktu shalat"
+        hint="Pada hari redup, layar menyala terang saat hitung mundur adzan, iqamah, dan layar shalat, lalu redup lagi. Matikan bila tempat ibadah benar-benar kosong pada hari itu."
+        checked={dd.brightenForPrayer}
+        onChange={(v) => update((d) => void (d.display.dimDays.brightenForPrayer = v))}
+      />
+    </>
   );
 }

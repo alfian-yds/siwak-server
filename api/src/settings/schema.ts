@@ -76,6 +76,25 @@ export const mosqueSettingsSchema = z.object({
       endHour: jamHari,
       dimPercent: z.number().int().min(0).max(100),
     }),
+    /**
+     * Redup sepanjang hari pada hari tertentu (2.1): hari dalam pekan (1 = Senin … 7 = Ahad), tanggal merah
+     * dari SKB 3 Menteri (libur nasional, cuti bersama), dan tanggal tambahan isian pengurus. Tingkat redup
+     * memakai `nightMode.dimPercent`. `brightenForPrayer`: layar tetap terang saat adzan, iqamah, dan layar shalat.
+     */
+    dimDays: z.object({
+      enabled: z.boolean(),
+      weekdays: z
+        .array(z.number().int().min(1).max(7))
+        .max(7)
+        .refine((a) => new Set(a).size === a.length, "hari tidak boleh ganda"),
+      nationalHolidays: z.boolean(),
+      cutiBersama: z.boolean(),
+      extraDates: z
+        .array(z.string().date("format tanggal YYYY-MM-DD"))
+        .max(200, "maksimal 200 tanggal")
+        .refine((a) => new Set(a).size === a.length, "tanggal tidak boleh ganda"),
+      brightenForPrayer: z.boolean(),
+    }),
     media: z.object({ logoId: mediaId, backgroundMainId: mediaId, backgroundPrayerId: mediaId, backgroundIqamahId: mediaId }),
     showWeather: z.boolean(),
     illustration: z.object({ silhouette: z.enum(["KUBAH", "TUMPANG", "MUSHOLLA"]), useMosquePhoto: z.boolean() }),
@@ -142,6 +161,7 @@ export function defaultSettings(): MosqueSettings {
       language: "id",
       clock: { type: "DIGITAL", showSeconds: true, use24h: true, sizePercent: 100 },
       nightMode: { enabled: false, startHour: 22, endHour: 4, dimPercent: 85 },
+      dimDays: { enabled: false, weekdays: [], nationalHolidays: true, cutiBersama: false, extraDates: [], brightenForPrayer: true },
       media: { logoId: null, backgroundMainId: null, backgroundPrayerId: null, backgroundIqamahId: null },
       showWeather: true,
       illustration: { silhouette: "KUBAH", useMosquePhoto: false },

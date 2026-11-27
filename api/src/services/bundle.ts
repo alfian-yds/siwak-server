@@ -2,6 +2,7 @@
 import { and, asc, eq, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { appState, mosques, runningTexts } from "../db/schema.js";
+import { HOLIDAYS } from "../holidays.js";
 import { bundleAnnouncements } from "../routes/admin-announcements.js";
 import { loadSettings } from "../routes/admin-settings.js";
 import type { MosqueSettings } from "../settings/schema.js";
@@ -74,5 +75,8 @@ export async function buildBundle(
     content: extra.content,
     announcements: anns,
     media: extra.media,
+    // Tanggal merah (SKB 3 Menteri) dari hari ini ke depan, untuk fitur redup pada hari libur. TV memilih
+    // sendiri sesuai pengaturan (libur nasional / cuti bersama) dan menggabungkannya dengan daftar bawaannya.
+    holidays: HOLIDAYS.filter((h) => h.date >= today).map(({ date, kind }) => ({ date, kind })),
   };
 }

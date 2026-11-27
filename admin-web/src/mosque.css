@@ -401,6 +401,12 @@ textarea {
   display: grid;
   gap: 4px;
 }
+/* Pilihan pendek (hari dalam pekan) berjajar dan turun baris bila tidak muat. */
+.checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
 .check {
   display: flex;
   align-items: center;

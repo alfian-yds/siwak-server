@@ -57,6 +57,12 @@ describe("situs publik", () => {
     const og = await app.inject({ method: "GET", url: "/og-image.png" });
     expect(og.statusCode).toBe(200);
     expect(og.headers["content-type"]).toBe("image/png");
+    // Tanggal merah untuk pengaturan redup: jumlah sesuai SKB 3 Menteri 2026 dan 2027.
+    const hol = (await app.inject({ method: "GET", url: "/api/public/holidays" })).json() as { date: string; kind: string }[];
+    const count = (y: string, k: string) => hol.filter((h) => h.date.startsWith(y) && h.kind === k).length;
+    expect([count("2026", "LIBUR"), count("2026", "CUTI"), count("2027", "LIBUR"), count("2027", "CUTI")]).toEqual([17, 8, 18, 8]);
+    expect(new Set(hol.map((h) => h.date)).size).toBe(hol.length);
+    expect([...hol].map((h) => h.date)).toEqual([...hol].map((h) => h.date).sort());
     const pdf = await app.inject({ method: "GET", url: "/panduan.pdf" });
     expect(pdf.statusCode).toBe(200);
     expect(pdf.headers["content-type"]).toBe("application/pdf");

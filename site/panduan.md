@@ -1,4 +1,4 @@
-# Buku Panduan SIWAK 2.0
+# Buku Panduan SIWAK 2.1
 
 **SIWAK — Sistem Informasi Waktu Shalat.** Jam dan jadwal shalat untuk layar TV masjid, diatur dari HP.
 
@@ -95,7 +95,8 @@ nanti TV dihubungkan:
   ditampilkan (Imsak, Terbit), koreksi menit, tanggal Hijriah, jeda iqamah, hitung mundur layar penuh,
   layar waktu shalat dan Jumat, serta bayan malam Jumat.
 - **Suara**: suara adzan dan iqamah (tik-tik, bip, atau rekaman sendiri) beserta tombol **Tes suara**.
-- **Tampilan**: logo dan gambar latar, tema warna, bahasa, jam, mode malam, dan cuaca.
+- **Tampilan**: logo dan gambar latar, tema warna, bahasa, jam, mode malam, redup pada hari tertentu,
+  dan cuaca.
 - **Konten**: teks berjalan (pisahkan beberapa pesan dengan tanda `||`).
 - **Sistem**: izin aplikasi, setelan Android, data tersimpan, serta **Tentang & pembaruan**.
 
@@ -300,10 +301,26 @@ internet putus. Coba suaranya dengan tombol **Tes suara** di menu Pengaturan TV.
 ### 9.3 Tampilan
 
 **Logo & gambar latar**, **Tema warna** (10 pilihan), **Bahasa**, **Jam** (detik dan format 24 jam),
-**Mode malam** (layar diredupkan pada jam tertentu), **Cuaca**, dan **Selalu kembali ke SIWAK** (TV
-membuka SIWAK lagi bila tertutup aplikasi lain).
+**Mode redup**, **Cuaca**, dan **Selalu kembali ke SIWAK** (TV membuka SIWAK lagi bila tertutup aplikasi
+lain).
 
 ![Halaman Tampilan](/panduan/web-tampilan.jpg)
+
+#### Mode redup
+
+Layar diredupkan agar tidak silau, hemat listrik, dan layar lebih awet. Ada dua cara, bisa dipakai bersama:
+
+- **Redupkan layar di malam hari**: redup pada jam tertentu, misalnya pukul 22.00 sampai 04.00.
+- **Redupkan sepanjang hari pada hari tertentu**: cocok untuk musholla yang sepi pada hari libur. Pilih
+  hari dalam pekan (misalnya Sabtu dan Ahad), **Hari libur nasional (tanggal merah)**, **Cuti bersama**,
+  dan **Tanggal tambahan** seperti libur semester. Daftar tanggal merah mengikuti SKB 3 Menteri dan
+  diperbarui SIWAK setiap tahun; tanggal merah berikutnya tampil di halaman ini.
+
+**Tetap terang saat waktu shalat** (bawaan menyala): pada hari redup, layar tetap terang saat hitung mundur
+adzan, iqamah, dan layar shalat, lalu redup lagi. Matikan bila tempat ibadah benar-benar kosong pada hari
+itu. Mode malam selalu terang saat waktu shalat. **Tingkat redup** berlaku untuk keduanya.
+
+TV mandiri juga punya pilihan yang sama di **Pengaturan → Tampilan**, kecuali tanggal tambahan.
 
 ### 9.4 Riwayat perubahan
 

@@ -385,6 +385,7 @@ CREATE TABLE activity_logs (
     "language": "id",
     "clock": { "type": "DIGITAL", "showSeconds": true, "use24h": true, "sizePercent": 100 },
     "nightMode": { "enabled": false, "startHour": 22, "endHour": 4, "dimPercent": 85 },
+    "dimDays": { "enabled": false, "weekdays": [], "nationalHolidays": true, "cutiBersama": false, "extraDates": [], "brightenForPrayer": true },
     "media": { "logoId": null, "backgroundMainId": null, "backgroundPrayerId": null, "backgroundIqamahId": null },
     "showWeather": true,
     "illustration": { "silhouette": "KUBAH", "useMosquePhoto": false },
@@ -412,7 +413,8 @@ Batas nilai (divalidasi Zod di server dan diperiksa ulang di TV):
 | `sound.*.type` | `BEEP`, `TICK`, `CUSTOM` (`mediaId` wajib bila `CUSTOM`) |
 | `display.layout` | `BAR_BAWAH`, `GALERI` |
 | `clock.type` | `DIGITAL`, `ANALOG`; `sizePercent` 100, 115, 130 |
-| `nightMode` | jam 0 … 23; `dimPercent` 0 … 100 |
+| `nightMode` | jam 0 … 23; `dimPercent` 0 … 100 (juga dipakai `dimDays`) |
+| `dimDays` | `weekdays` 1 = Senin … 7 = Ahad, tanpa ganda; `extraDates` YYYY-MM-DD, maks. 200, tanpa ganda (2.1) |
 | `illustration.silhouette` | `KUBAH`, `TUMPANG`, `MUSHOLLA` |
 | `content.slideSeconds` | 10 … 60 (lama hadits otomatis di panel samping) |
 | `mutiaraHadits.everyMinutes` | 1 … 60; `showSeconds` 10 … 120 (layar penuh berkala) |
@@ -441,6 +443,8 @@ Batas nilai (divalidasi Zod di server dan diperiksa ulang di TV):
 | `display.language` | `language` |
 | `display.clock` | `clockType`, `showSeconds`, `show24HourFormat`, `clockSizePercent` |
 | `display.nightMode` | `nightModeEnabled`, `nightStartHour`, `nightEndHour`, `nightDimLevel` |
+| `display.dimDays` | `dimDaysEnabled`, `dimWeekdays` ("6,7"), `dimNationalHolidays`, `dimCutiBersama`, `dimExtraDates`, `dimBrightenForPrayer` |
+| `holidays` (bundle) | `dimServerHolidays` ("2027-01-01:L,2027-02-05:C"); digabung dengan daftar bawaan TV |
 | `display.media.*` | `mosqueLogoUri`, `backgroundMainUri`, `backgroundPrayerUri`, `backgroundIqamahUri` |
 | `display.showWeather` | `showWeather` |
 | daftar `running_texts` | `runningTextMessages` (digabung dengan pemisah `||`) |

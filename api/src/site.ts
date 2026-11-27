@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import type { FastifyInstance } from "fastify";
 import { Marked } from "marked";
 import type { Config } from "./config.js";
+import { HOLIDAYS } from "./holidays.js";
 import { escapeHtml } from "./pages.js";
 
 export const defaultSiteDir = fileURLToPath(new URL("../../site/", import.meta.url));
@@ -250,5 +251,7 @@ export async function siteRoutes(app: FastifyInstance, config: Config, dir: stri
       .header("Cache-Control", "public, max-age=3600")
       .send(createReadStream(path));
   });
+  // Tanggal merah (SKB 3 Menteri) untuk pengaturan "redup pada hari libur"; data publik.
+  app.get("/api/public/holidays", async (_req, reply) => reply.header("Cache-Control", "public, max-age=3600").send(HOLIDAYS));
   app.get("/api/public/latest-apk", async (_req, reply) => reply.redirect(`https://github.com/${config.GITHUB_REPO}/releases/latest`));
 }

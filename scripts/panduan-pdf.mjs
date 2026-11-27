@@ -13,7 +13,7 @@ import { Marked } from "marked";
 const ROOT = resolve(import.meta.dirname, "..");
 const SITE = join(ROOT, "site");
 const OUT = join(SITE, "panduan.pdf");
-const VERSION = "2.0";
+const VERSION = "2.1";
 const EDITION = "November 2026";
 
 const BROWSERS = [
@@ -291,5 +291,5 @@ try {
 proc.kill();
 execFileSync("pdfunite", [coverPdf, bodyPdf, OUT]);
 const total = /Pages:\s+(\d+)/.exec(execFileSync("pdfinfo", [OUT]).toString())[1];
-rmSync(work, { recursive: true, force: true });
+try { rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
 console.log(`Selesai: ${OUT} (${total} halaman)`);
